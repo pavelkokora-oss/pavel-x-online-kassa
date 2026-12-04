@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Павел × Онлайн-касса.ru</title>
+<meta name="description" content="Павел Кокора: P&L региона, два вывода бизнеса в прибыль, два своих бизнеса, 10 000+ часов в воронках продаж.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Brand: online-kassa.ru (снято 04.12.2026): Roboto, зелёный #27AE60, бирюзовый #00838F,
+     текст #352F37, светлый фон #F1F3F7, жёлтая кнопка баннера, скругление 4px. */
+  :root{
+    --green:#27AE60; --green-2:#45B753; --teal:#00838F; --yellow:#F4E04D;
+    --ink:#352F37; --ink-2:#28232A; --muted:#86888B; --line:#E0E0E0; --soft:#F1F3F7; --bg:#FFFFFF;
+    --r:4px; --knob:46px; --gap:4px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+
+  /* top bar like their header */
+  .topbar{background:var(--ink-2);color:#fff;font-size:12px}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px}
+  .topbar span{opacity:.85}
+  header.site{border-bottom:1px solid var(--line);background:#fff}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+  .wordmark{display:flex;align-items:center;gap:6px;font-weight:500;font-size:22px;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .wordmark .x{color:var(--muted);font-weight:400;margin:0 4px}
+  .wordmark .ru{display:inline-block;border:2px solid var(--green);color:var(--green);border-radius:6px 6px 6px 0;padding:0 5px;font-size:17px;line-height:1.25;margin-left:1px}
+  .tagline{color:var(--muted);font-size:12px;line-height:1.3;border-left:1px solid var(--line);padding-left:14px;max-width:210px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:var(--r);font:500 15px/1 Roboto,Arial,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--green);transition:background .15s,color .15s}
+  .btn-solid{background:var(--green);color:#fff}
+  .btn-solid:hover{background:#219150}
+  .btn-ghost{background:#fff;color:var(--green)}
+  .btn-ghost:hover{background:var(--green);color:#fff}
+  .btn-yellow{background:var(--yellow);border-color:var(--yellow);color:var(--ink-2);font-weight:500}
+  .btn-yellow:hover{background:#ead23a}
+  .head-left{display:flex;align-items:center;gap:16px}
+
+  /* hero */
+  .hero{background:linear-gradient(100deg,#2d2830 0%,#3b3540 55%,#4a4350 100%);color:#fff}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-2);margin:0 0 14px}
+  .hero h1{font-size:44px;line-height:1.12;font-weight:700;margin:0 0 16px;text-transform:uppercase}
+  .hero p.sub{font-size:19px;line-height:1.45;margin:0 0 24px;max-width:520px;color:#eae7ec}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+  .pill{font-size:13px;padding:6px 12px;border-radius:var(--r);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+  .video{position:relative;aspect-ratio:1/1;width:100%;max-width:440px;justify-self:end;border-radius:var(--r);overflow:hidden;background:#211d23;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;text-align:center}
+  .video .play{width:68px;height:68px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .video .play:after{content:"";border-left:20px solid var(--ink-2);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+  .video small{display:block;color:#bdb8c0;font-size:14px}
+  .video video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+
+  /* puzzle */
+  section.block{padding:64px 0}
+  h2{font-size:30px;line-height:1.2;font-weight:500;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 36px}
+  /* ===== puzzle: real jigsaw pieces (SVG), assembled on scroll ===== */
+  #puzzle{overflow-x:clip}
+  .pz-scroll{position:relative}
+  .pz-sticky{position:relative}
+  .pz-hint{font-size:13px;color:var(--muted);margin:-26px 0 26px}
+  .pz-board{position:relative;margin:0 auto;max-width:980px}
+  .pz-piece{position:absolute;will-change:transform}
+  .pz-piece svg{position:absolute;overflow:visible;pointer-events:none}
+  .pz-piece path{stroke:#fff;stroke-width:3;stroke-linejoin:round}
+  .pz-content{position:absolute;color:#fff}
+  .pz-content .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-bottom:8px}
+  .pz-content h3{font-size:20px;line-height:1.25;font-weight:500;margin:0 0 4px}
+  .pz-content .big{font-size:38px;line-height:1.05;font-weight:900;margin:8px 0 8px;letter-spacing:-.01em}
+  .pz-content ul{margin:0;padding:0;list-style:none}
+  .pz-content li{position:relative;padding-left:16px;margin:4px 0;font-size:15px;line-height:1.42}
+  .pz-content li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+  .pz-y .pz-content{color:var(--ink-2)}
+  .pz-done .pz-piece path{stroke:rgba(255,255,255,.95)}
+  .pz-arrow{display:block;margin:8px auto 0;width:70px;height:84px;overflow:visible}
+  .pz-arrow path{fill:none;stroke:var(--green);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+  .pz-arrow .line{stroke-dashoffset:var(--len);transition:stroke-dashoffset .45s ease-out}
+  .pz-arrow .head{opacity:0;transition:opacity .2s .35s}
+  .pz-arrow.drawn .line{stroke-dashoffset:0} .pz-arrow.drawn .head{opacity:1}
+
+  .task{max-width:980px;margin:4px auto 0;background:var(--soft);color:var(--ink);border:2px dashed var(--green);border-radius:var(--r);text-align:center;padding:34px 28px 30px}
+  .task .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+  .task h3{font-size:26px;line-height:1.25;font-weight:500;margin:0 0 12px}
+  .task .wm{font-weight:700}
+  .task .wm .ru{border:2px solid var(--green);color:var(--green);border-radius:5px 5px 5px 0;padding:0 4px;margin-left:2px}
+  .task p{max-width:680px;margin:0 auto;font-size:17px}
+  .task p.honest{margin-top:14px;color:var(--green);font-size:17px;font-weight:500}
+
+  /* path */
+  .soft{background:var(--soft)}
+  .path{display:grid;gap:0;margin:28px 0 22px;border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .row .yr{color:var(--muted);font-variant-numeric:tabular-nums}
+  .row b{font-weight:500}
+  .row.hl .yr{color:var(--green);font-weight:500}
+  .row .what{color:var(--muted)}
+  .row a{text-decoration:none;color:inherit} .row a:hover{color:var(--green)}
+
+  /* cta */
+  .cta{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center}
+  .cta img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:4px solid var(--green)}
+  .cta h2{font-size:34px;margin-bottom:10px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 0 30px}
+
+  @media (max-width: 860px){
+    .tagline{display:none}
+    .hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:36px;padding-bottom:40px}
+    .video{max-width:none;justify-self:stretch}
+    .hero h1{font-size:32px}
+    .hero p.sub{font-size:17px}
+    .task{padding:28px 18px 24px}
+    .task h3{font-size:22px}
+    .pz-content .big{font-size:32px}
+    .pz-content h3{font-size:19px}
+
+    .cta{grid-template-columns:1fr;gap:20px;text-align:left}
+    .cta img{width:150px;height:150px}
+    .row{grid-template-columns:92px 1fr;gap:10px}
+    h2{font-size:25px}
+  }
+  @media (max-width: 420px){ .wordmark{font-size:18px} .wordmark .ru{font-size:14px} header.site .btn{display:none} }
+</style>
+</head>
+<body>
+
+
+<header class="site">
+  <div class="wrap">
+    <div class="head-left">
+      <a class="wordmark" href="#top">Павел <span class="x">×</span> Онлайн-касса<span class="ru">.ru</span></a>    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Re: топ-позиция в Онлайн-касса.ru</p>
+      <h1>Привет, я Павел</h1>
+      <p class="sub">Управлял $2млн P&amp;L целого региона и дважды выводил бизнес в прибыль, находясь на топ-позициях. Кажется, это то, что вам нужно.</p>
+      <div class="pills"><span class="pill">P&amp;L · команда 200+</span><span class="pill">Работаю удалённо</span></div>
+      <a class="btn btn-yellow" href="#puzzle">Как это складывается ↓</a>
+    </div>
+    <div class="video" aria-label="Видео-обращение">
+      <video controls playsinline preload="metadata" poster="online-kassa-poster.jpg" src="online-kassa.mp4"></video>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="puzzle">
+  <div class="wrap">
+    <div class="pz-scroll" id="pzScroll">
+      <div class="pz-sticky" id="pzSticky">
+        <h2>Мой опыт складывается в вашу задачу</h2>
+        <p class="lead">Четыре детали, и все про одно: рост оборота и прибыли.</p>
+        <p class="pz-hint">Листайте ↓ детали соберутся сами</p>
+        <div class="pz-board" id="pzBoard">
+          <div class="pz-piece" style="--fill:var(--green)">
+            <svg><path fill="var(--green)"/></svg>
+            <div class="pz-content">
+              <span class="tag">01 · P&amp;L и команда</span>
+              <h3>Head of LatAm Business Unit · Algonova</h3>
+              <div class="big">~$2M выручки в год</div>
+              <ul><li>Полностью отвечал за P&amp;L и команду региона: 5 стран, 200+ человек.</li></ul>
+            </div>
+          </div>
+          <div class="pz-piece">
+            <svg><path fill="var(--teal)"/></svg>
+            <div class="pz-content">
+              <span class="tag">02 · Из минуса в плюс</span>
+              <h3>Два вывода бизнеса в прибыль</h3>
+              <ul>
+                <li>Первый: Algonova, первая продажа ушла в плюс, окупаемость 0.8 → 1.1.</li>
+                <li>Второй: Eqvanta, EBITDA +$200K в месяц за 11 месяцев.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pz-piece pz-y">
+            <svg><path fill="var(--yellow)"/></svg>
+            <div class="pz-content">
+              <span class="tag">03 · Свой бизнес</span>
+              <h3>Два раза фаундер</h3>
+              <div class="big">2+ года</div>
+              <ul>
+                <li>Digital-агентство.</li>
+                <li>GaleAI: AI-контроль звонков отдела продаж, B2B.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pz-piece">
+            <svg><path fill="var(--ink)"/></svg>
+            <div class="pz-content">
+              <span class="tag">04 · Система продаж</span>
+              <h3>Маркетинговые и sales-воронки</h3>
+              <div class="big">10 000+ часов</div>
+              <ul><li>От клика по рекламе до повторных продаж.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="pz-arrow" id="pzArrow" viewBox="0 0 70 84" aria-hidden="true">
+      <path class="line" d="M35 3 C 18 26, 52 44, 35 72"/>
+      <path class="head" d="M24 62 L35 74 L46 62"/>
+    </svg>
+
+    <div class="task">
+      <span class="tag">Ваша задача</span>
+      <h3><span class="wm">Онлайн-касса<span class="ru">.ru</span></span></h3>
+      <p>Перестроить офис и вывести в топ: система продаж, сильная команда, рост оборота и прибыли.</p>
+      <p class="honest">Поэтому я считаю, что могу справиться с вашей задачей в Онлайн-касса.ru.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block soft">
+  <div class="wrap">
+    <h2>Мой путь</h2>
+    <div class="path">
+      <div class="row"><span class="yr">2017–2019</span><span><b>Digital-маркетинг</b> <span class="what">· SEO, SMM, реклама</span></span></div>
+      <div class="row"><span class="yr">2020–2021</span><span><b><a href="https://www.facebook.com/Ennergiia/" target="_blank" rel="noopener">Ennergiia ↗</a></b> <span class="what">(fashion e-com, дочка <a href="https://sdvor.com/" target="_blank" rel="noopener">«Строительного Двора» ↗</a>): digital-маркетолог → продакт-менеджер</span></span></div>
+      <div class="row"><span class="yr">2021</span><span><b>Своё digital-агентство</b> <span class="what">· фаундер</span></span></div>
+      <div class="row"><span class="yr">2021–2023</span><span><b><a href="https://praktika.ai/" target="_blank" rel="noopener">Praktika.ai ↗</a></b> <span class="what">· первый сотрудник, продакт-менеджер</span></span></div>
+      <div class="row hl"><span class="yr">2023–2024</span><span><b><a href="https://eqvanta.com/" target="_blank" rel="noopener">Eqvanta ↗</a></b> <span class="what">· Head of Product</span></span></div>
+      <div class="row hl"><span class="yr">2024–2025</span><span><b><a href="https://galeai-app.github.io/" target="_blank" rel="noopener">GaleAI ↗</a></b> <span class="what">· сооснователь и CEO</span></span></div>
+      <div class="row hl"><span class="yr">2025–2026</span><span><b><a href="https://algonova.com/" target="_blank" rel="noopener">Algonova ↗</a></b> <span class="what">· продакт-лидер → Head of LatAm</span></span></div>
+    </div>
+    <a class="btn btn-solid" href="Pavel_Kokora_CV.pdf" target="_blank" rel="noopener">Скачать CV (PDF)</a>
+  </div>
+</section>
+
+<section class="block" id="talk">
+  <div class="wrap cta">
+    <img src="pavel-cta.jpg" alt="Павел Кокора">
+    <div>
+      <h2>Созвонимся?</h2>
+      <p class="lead" style="margin:0">Расскажу подробнее про любой кейс из пазла.</p>
+      <div class="btns">
+        <a class="btn btn-ghost" href="https://t.me/pavelkokora" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-ghost" href="mailto:pavel.kokora@gmail.com?subject=%D0%9E%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BA%D0%B0%D1%81%D1%81%D0%B0.ru">Почта</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/pavel-kokora/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="Pavel_Kokora_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Страницу сделал Павел Кокора для отклика на вакансию. Не связана с ООО «Онлайн касса.ру», название использовано только для адресации.</div></footer>
+
+<script>
+(() => {
+  const board = document.getElementById('pzBoard');
+  const scroller = document.getElementById('pzScroll');
+  const sticky = document.getElementById('pzSticky');
+  const arrow = document.getElementById('pzArrow');
+  const pieces = [...board.querySelectorAll('.pz-piece')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let mobile = false, S = 30;
+
+  // edges: [top, right, bottom, left]; 1 = tab out, -1 = blank in, 0 = flat
+  const EDGES_DESK = [[0,1,-1,0],[0,0,1,-1],[1,-1,0,0],[-1,0,0,1]];
+  const EDGES_MOB  = [[0,0,1,0],[-1,0,-1,0],[1,0,1,0],[-1,0,0,0]];
+  // where each piece starts before assembling: dx, dy (fractions of cell), rotation
+  const SCATTER_DESK = [[-0.07,-0.1,-6],[0.08,-0.12,5],[-0.08,0.11,5],[0.07,0.13,-6]];
+  const SCATTER_MOB  = [[-0.18,0.06,-6],[0.18,0.06,5],[-0.18,0.06,5],[0.18,0.06,-6]];
+
+  const f = n => n.toFixed(1);
+  function edge(x0,y0,x1,y1,t){
+    if (!t) return ` L ${f(x1)} ${f(y1)}`;
+    const L = Math.hypot(x1-x0,y1-y0), dx=(x1-x0)/L, dy=(y1-y0)/L;
+    const nx = dy*t, ny = -dx*t, mx=(x0+x1)/2, my=(y0+y1)/2;
+    const P = (a,b) => `${f(mx+dx*a*S+nx*b*S)} ${f(my+dy*a*S+ny*b*S)}`;
+    return ` L ${P(-0.8,0)} C ${P(-0.4,0)} ${P(-0.22,0.3)} ${P(-0.45,0.62)}`
+         + ` C ${P(-0.72,1.0)} ${P(-0.32,1.28)} ${P(0,1.28)}`
+         + ` C ${P(0.32,1.28)} ${P(0.72,1.0)} ${P(0.45,0.62)}`
+         + ` C ${P(0.22,0.3)} ${P(0.4,0)} ${P(0.8,0)} L ${f(x1)} ${f(y1)}`;
+  }
+  function shape(w,h,e){
+    return `M 0 0` + edge(0,0,w,0,e[0]) + edge(w,0,w,h,e[1]) + edge(w,h,0,h,e[2]) + edge(0,h,0,0,e[3]) + ' Z';
+  }
+
+  let cells = [];
+  function layout(){
+    mobile = innerWidth < 861;
+    S = mobile ? 24 : 32;
+    const K = 1.28*S, pad = mobile ? 22 : 30;
+    const cw = board.clientWidth, cols = mobile ? 1 : 2, w = cw/cols;
+    const E = mobile ? EDGES_MOB : EDGES_DESK;
+    const hs = pieces.map((el,i) => {
+      const e = E[i], c = el.querySelector('.pz-content');
+      const pt = pad + (e[0]===-1?K:0), pr = pad + (e[1]===-1?K:0), pb = pad + (e[2]===-1?K:0), pl = pad + (e[3]===-1?K:0);
+      Object.assign(c.style,{left:pl+'px',top:pt+'px',width:(w-pl-pr)+'px'});
+      return c.offsetHeight + pt + pb;
+    });
+    let rows;
+    if (mobile) rows = hs; else rows = [Math.max(hs[0],hs[1]), Math.max(hs[2],hs[3])];
+    let y = 0; cells = [];
+    pieces.forEach((el,i) => {
+      const col = mobile ? 0 : i%2, row = mobile ? i : (i<2?0:1);
+      const top = rows.slice(0,row).reduce((a,b)=>a+b,0), h = rows[row];
+      Object.assign(el.style,{left:(col*w)+'px',top:top+'px',width:w+'px',height:h+'px'});
+      const M = K+6, svg = el.querySelector('svg');
+      Object.assign(svg.style,{left:-M+'px',top:-M+'px',width:(w+2*M)+'px',height:(h+2*M)+'px'});
+      svg.setAttribute('viewBox',`${-M} ${-M} ${w+2*M} ${h+2*M}`);
+      el.querySelector('path').setAttribute('d', shape(w,h,E[i]));
+      cells.push({w,h,top});
+    });
+    const total = rows.reduce((a,b)=>a+b,0);
+    board.style.height = total+'px';
+
+    const line = arrow.querySelector('.line'), len = line.getTotalLength();
+    line.style.strokeDasharray = len; line.style.setProperty('--len', len+'px');
+    update();
+  }
+
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  function place(el,i,e){
+    const sc = (mobile ? SCATTER_MOB : SCATTER_DESK)[i], c = cells[i];
+    const k = 1-e;
+    el.style.transform = `translate(${f(sc[0]*c.w*k)}px, ${f(sc[1]*c.h*k)}px) rotate(${f(sc[2]*k)}deg)`;
+    el.style.filter = k > 0.01 ? `drop-shadow(0 ${f(14*k)}px ${f(22*k)}px rgba(0,0,0,${(0.28*k).toFixed(3)}))` : 'none';
+    el.style.zIndex = k > 0.01 ? 2 : 1;
+  }
+  function update(){
+    const vh = innerHeight;
+    let all = 1;
+    if (reduce){ pieces.forEach((el,i)=>place(el,i,1)); }
+    else if (!mobile){
+      // no pinning: the puzzle assembles while the page scrolls normally,
+      // finished by the time its top reaches ~40% of the screen
+      const bt = board.getBoundingClientRect().top;
+      const p = clamp((vh*1.0 - bt)/(vh*0.6));
+      pieces.forEach((el,i)=>{ const e = ease(clamp((p - i*0.08)/0.76)); all = Math.min(all,e); place(el,i,e); });
+    } else {
+      const bt = board.getBoundingClientRect().top;
+      pieces.forEach((el,i)=>{ const t = bt + cells[i].top; const e = ease(clamp((vh*1.0 - t)/(vh*0.3))); all = Math.min(all,e); place(el,i,e); });
+    }
+    board.classList.toggle('pz-done', all > 0.999);
+    // arrow draws once the puzzle is together and the arrow is on screen
+    arrow.classList.toggle('drawn', reduce || all > 0.98);
+  }
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(()=>{ raf=0; update(); }); }, {passive:true});
+  addEventListener('resize', layout);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(layout);
+  layout();
+})();
+</script>
+</body>
+</html>
